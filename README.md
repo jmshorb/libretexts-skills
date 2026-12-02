@@ -1,12 +1,14 @@
-# LibreTexts skills
+# LibreTexts Harvesting and Editing Skills
 
-A Claude Code plugin marketplace for LibreTexts workflows.
+A Claude Code plugin marketplace for semi-automated use of the remixer and libraries to either import material, revise material, or just build a table of contents.
+
+NOTE: everything is strictly non-editing of content. Just formatting and layout. Tasks in the Conductor Project will be created to review any possible editing or accessibility concerns instead of correcting them. 
 
 | Plugin | Skills | What it does |
 |---|---|---|
 | `libretexts-harvest` | `libretexts-build-toc`, `libretexts-harvest-page`, `libretexts-harvest-book` | Harvest a book or page into LibreTexts from .docx, HTML or Markdown |
 
-## Install
+## Install for Claude
 
 ```
 /plugin marketplace add jmshorb/libretexts-skills
