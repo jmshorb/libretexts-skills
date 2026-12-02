@@ -1,0 +1,23 @@
+# LibreTexts skills
+
+A Claude Code plugin marketplace for LibreTexts workflows.
+
+| Plugin | Skills | What it does |
+|---|---|---|
+| `libretexts-harvest` | `libretexts-build-toc`, `libretexts-harvest-page`, `libretexts-harvest-book` | Harvest a book or page into LibreTexts from .docx, HTML or Markdown |
+
+## Install
+
+```
+/plugin marketplace add <github-owner>/libretexts-skills
+/plugin install libretexts-harvest@libretexts-skills
+```
+
+Get updates with `/plugin marketplace update libretexts-skills`.
+
+## Releasing a new version
+
+1. Edit the skills under `plugins/libretexts-harvest/skills/`.
+2. Bump `version` in `plugins/libretexts-harvest/.claude-plugin/plugin.json` (patch: wording fixes; minor: new behavior; major: changed steps or inputs).
+3. Add an entry to `CHANGELOG.md`.
+4. Commit, then tag: `git tag libretexts-harvest-v<version>` and push with `--tags`.

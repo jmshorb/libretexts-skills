@@ -1,0 +1,16 @@
+{
+  "name": "libretexts-skills",
+  "owner": {
+    "name": "Justin M. Shorb"
+  },
+  "metadata": {
+    "description": "LibreTexts workflow skills for Claude, packaged as plugins."
+  },
+  "plugins": [
+    {
+      "name": "libretexts-harvest",
+      "source": "./plugins/libretexts-harvest",
+      "description": "Harvest books and pages into LibreTexts (ToC, pages, glossary, Conductor report and tasks). Sources: .docx, HTML and Markdown."
+    }
+  ]
+}
