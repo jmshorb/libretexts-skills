@@ -9,7 +9,7 @@ A Claude Code plugin marketplace for LibreTexts workflows.
 ## Install
 
 ```
-/plugin marketplace add <github-owner>/libretexts-skills
+/plugin marketplace add jmshorb/libretexts-skills
 /plugin install libretexts-harvest@libretexts-skills
 ```
 
