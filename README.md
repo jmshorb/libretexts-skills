@@ -6,7 +6,7 @@ NOTE: everything is strictly non-editing of content. Just formatting and layout.
 
 | Plugin | Skills | What it does |
 |---|---|---|
-| `libretexts-harvest` | `libretexts-build-toc`, `libretexts-harvest-page`, `libretexts-harvest-book` | Harvest a book or page into LibreTexts from .docx, HTML or Markdown |
+| `libretexts-harvest` | `libretexts-build-toc`, `libretexts-harvest-page`, `libretexts-harvest-book`, `libretexts-math-cleanup` | Harvest a book or page into LibreTexts from .docx, HTML or Markdown; find and fix math that does not render or read aloud correctly |
 
 ## Install for Claude
 

@@ -1,7 +1,7 @@
 {
   "name": "libretexts-harvest",
-  "version": "1.0.0",
-  "description": "Harvest books and pages into LibreTexts: build the table of contents in OER Remixer v3, harvest every page with Construction Guide 3e templates, add a back matter glossary, and file the report and review tasks in Conductor. Sources: .docx, HTML and Markdown.",
+  "version": "1.1.0",
+  "description": "Harvest books and pages into LibreTexts: build the table of contents in OER Remixer v3, harvest every page with Construction Guide 3e templates, add a back matter glossary, file the report and review tasks in Conductor, and clean up MathJax for rendering and screen readers. Sources: .docx, HTML and Markdown.",
   "author": {
     "name": "Justin M. Shorb"
   },

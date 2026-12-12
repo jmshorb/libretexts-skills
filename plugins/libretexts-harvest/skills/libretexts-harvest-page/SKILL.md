@@ -25,7 +25,7 @@ Use this skill to **harvest a single page**: take content from a web page (HTML)
 3. **Write the page HTML** using only the markup in this skill. Don't add inline colors, fonts or sizes, because the library's CSS styles everything.
 4. **Number everything** with `\(\PageIndex{n}\)`, with a separate counter for each type (see "Numbering").
 5. **Place it in the editor** (see "Working in the editor"), fill in the edit reason, and save.
-6. **Verify the published page.** Boxes should show their colored legend bars. Numbers should resolve, like "Exercise 2.1.3". Videos should play, and figures should be captioned.
+6. **Verify the published page.** Boxes should show their colored legend bars. Numbers should resolve, like "Exercise 2.1.3". Videos should play, and figures should be captioned. On pages with math, every equation must render with no red errors or raw TeX: check it with `lt.renderCheck(url)` from the `libretexts-math-cleanup` skill (see "Equations").
 7. **Set the page settings on every harvested page:** a **summary** (280 characters or fewer), **tags** (`source@<source URL>` when the source has a URL, plus 3–8 index terms), and the **license** confirmed for the source. This is a standard step, not optional (see "Page settings").
 8. **Run the Accessibility Checker on every page** (see "Running the Accessibility Checker"). Fix what can be fixed without changing the author's words, and report the rest.
 9. **Write the harvest report** (see the end of this skill) in your reply.
@@ -192,6 +192,13 @@ Give every table header cells, a caption and the responsive class. Split complex
 - Inline sums, integrals and limits start with `\displaystyle`. Use `\dfrac` for large inline fractions.
 - Put a thin space before differentials: `\, dx`.
 - Never use images of equations.
+- **Write math for screen readers too** (the `libretexts-math-cleanup` skill has the full rules and the scripts):
+  - a number and its unit in one math pair, unit upright: `\(24.0\mathrm{\,m/s}\)`, `\(50.0 \times 10^{9}\mathrm{\,W}\)`; the whole expression in one pair;
+  - angles `{30°}`, temperatures `{2850°\textrm{C}}` (not `^{\circ}`, which is read "to the circ power");
+  - words inside math as `\textrm{ or }`; elements `\mathrm{He}`; prescripts `{}^{4}_{2}\mathrm{He}`.
+- **Never write `{{` in the page HTML** except a real template call: MindTouch runs it as DekiScript and the page shows "ParseError: EOF expected".
+- These are formatting changes, so they are allowed under the core rule. If the source's math is damaged (a value or variable missing, an equation that cannot be right), **don't reconstruct it from memory**: keep what the source has, and list it under "Math to check" in the report.
+- **Check the math before placing the page.** Save the page HTML to a file and run `node ../libretexts-math-cleanup/scripts/audit.mjs page.html` and `python3 ../libretexts-math-cleanup/scripts/scan.py page.html` (paths relative to this skill; run `../libretexts-math-cleanup/scripts/setup.sh` once). Fix every render error and convention finding; `../libretexts-math-cleanup/scripts/conventions.py` rewrites degrees and temperatures for you.
 
 ## Links
 
@@ -295,6 +302,7 @@ Wording kept as written: possible typos and grammar issues left in place (quote 
 Images to upload: any placeholders still standing in for source images
 Page settings set: summary (character count), tags, license (and where it came from: confirmed by the person / stated in the source)
 Accessibility Checker: run on every page — pages with no issues; issues fixed; issues left as written, by type, with the reason
+Math: N equations; render check (errors / raw TeX: 0); conventions applied (units, degrees, temperatures); math to check (damaged or doubtful in the source, quoted with location)
 Next steps: glossary entries, index tags, references and notes set aside, ToC/page creation if the source is longer than one page
 ```
 
