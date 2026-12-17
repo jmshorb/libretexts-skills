@@ -152,11 +152,49 @@ Verified on the test page: `box-exercise` boxes relabeled "Your Turn" rendered a
   5. Close the popup tab when done.
 - Use descriptive file names (`adapt-sketcher-student.png`), not the source's hashed names.
 - Use PNG or JPG (GIF is fine). No BMP, and avoid TIFF.
-- **Alt text:** keep it **under 100 characters**. The Accessibility Checker says 150, but in practice it flagged 102 characters on 19.6.1. Put a longer description in the caption. If the text already fully describes the image, mark it decorative (`alt=""`). Never use a filename as alt text.
+- **Alt text:** keep it **under 100 characters**. The Accessibility Checker says 150, but in practice it flagged 102 characters on 19.6.1. Put a longer description in the caption. If the text already fully describes the image, mark it decorative with `alt=" "` (a single space). Never use a filename as alt text.
+- **Never leave `alt=""`.** LibreTexts replaces an empty alt with the file name when it displays the page (seen on 6.1: The Mole, Dec 2026). Use a short real alt, or `alt=" "` for a truly decorative image, and check the rendered page, not only the saved source.
 - **No double quotes inside alt text.** A `"` inside `alt="…"` ends the attribute early and breaks the image (this happened on 19.6.1). Write taglines without quotes or use single quotes. After saving, check that every `figure img` has `naturalWidth > 0`.
-- Captions include the attribution `(License; Author via Source)`. Images must be openly licensed.
-- **Default license: CC BY-SA 4.0.** LibreTexts content is never "©" or "all rights reserved". When the source is LibreTexts-owned (Academy, libretexts.org, Commons, ADAPT, etc.) or states no license, credit images as `(CC BY-SA 4.0; LibreTexts via <Source>)`. Use a different license only when the source states one. Report every license choice in the harvest report.
 - A table shown as an image must be rebuilt as an HTML table. An equation shown as an image must be rebuilt as MathJax.
+
+### Image licenses
+
+- **An image license covers that image only.** The page license (the badge under the title) covers the page's own text, its structure and anything not credited separately. A page is a collection: images under different licenses can sit on one page with no conflict. An image under CC BY-SA 3.0 on a CC BY 4.0 page changes nothing about the page license and is not a conflict to report.
+- **Share-alike (BY-SA) on an image binds only adaptations of that image** (a redrawn or cropped version). Placing it beside text is not an adaptation.
+- **Find the real license; never assume the page's.** Images must be openly licensed. LibreTexts content is never "©" or "all rights reserved".
+  - LibreTexts-made images (Academy, libretexts.org, Commons, ADAPT, etc.) with no stated license: `(CC BY-SA 4.0; LibreTexts via <Source>)`.
+  - US federal works such as NASA: public domain, but still credited: `(Public domain; NASA via NASA Science)`, linking the source to the page the image came from.
+  - Otherwise use the license the image's own source states.
+  - **No license found:** keep the image and its existing credit, and list it in the report under "Image licenses to check". Don't give it the page's license.
+- **Credit every image at the end of its own figcaption:** `(License; Author via Source)`.
+  - Link the license name to its deed, and the source name to the image's **own file page**, never to a search result, a gallery or a Wikipedia article.
+  - Name the author as the file page names them. "Own work by the original uploader" is not an author: use the uploader's name.
+  - Keep the author's caption words; add or replace only the credit. Example: "from Wikipedia." became `(CC BY-SA 3.0; Philip Ronan via Wikimedia Commons)`.
+- **Figure markup:** the `<img>` sits inside the `<figure>`, the caption in a `<figcaption>`. Never put the image inside the figcaption, and no `<p>` tags inside a figcaption (the Accessibility Checker flags both).
+- **When fixing a figure on an existing page** (not a new harvest), don't add a "Figure n" label the page doesn't already use. Leftover labels from an earlier book (such as "Figure 24.5.1") are left as they are and reported for the person to decide.
+- Report every license choice in the harvest report.
+
+### Wikipedia and Wikimedia images
+
+Most "from Wikipedia" images are Wikimedia Commons files, and the file name usually survives in the copy you have. Trace it through the Commons API; it's faster and more reliable than an image search.
+
+1. **Read the file name.** Thumbnails are named `<width>px-<File_name>`: `787px-EM_spectrum.svg.png` comes from `File:EM_spectrum.svg` (drop the width prefix and the `.png` added to SVG renders). A hotlinked URL holds the name in its path: `/wikipedia/commons/thumb/c/cf/Ir_girl.png/250px-Ir_girl.png` is `File:Ir_girl.png`.
+2. **Ask the Commons API** for the license, author and file page:
+   `https://commons.wikimedia.org/w/api.php?action=query&titles=File:EM_spectrum.svg&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=800&format=json`
+   Read `extmetadata` (`Artist`, `LicenseShortName`, `LicenseUrl`, `AttributionRequired`) and `descriptionurl` (the file page to link).
+3. **Fetch the `thumburl` the API returns.** Never build thumbnail URLs by hand: the hash folders (`f/f1`) and allowed widths are easy to get wrong, and Wikimedia refuses some widths (Dec 2026: 512px and 800px failed; 500px and 960px loaded).
+4. **Compare the two images by eye.** A match on scales, labels and layout confirms the source. The copy you have may be an older version of the file; the file page's license and author cover its earlier versions too, so credit and link the file page.
+5. **Write the credit** (above) and link the file page.
+
+No usable file name (a renamed upload, a hashed name): use a reverse image search, or a search restricted to `commons.wikimedia.org` with the caption's words, then confirm by the same comparison. If no source is found, keep the image and its existing credit, and report it under "Image licenses to check".
+
+### Broken, hotlinked and replaced images
+
+- **Never remove a broken image.** Leave it, or the placeholder, in place and report it. Removed content is harder for a person to fix than content they can see is broken.
+- **Hotlinked images** (a `src` on another site) are uploaded to the page as its own file, then credited, so the page no longer breaks when the other site moves the file.
+- **Fix a malformed URL only when the corrected URL is verified to load the same image.** Example: `http://upload.wikimedia.org/Wikipedia/...` (http, capital W) loaded once corrected to `https://upload.wikimedia.org/wikipedia/...`.
+- **Gone for good** (a 404 from the original site): leave it and report it. **The person picks the replacement.**
+- **Replacement images** get the same treatment as any harvested image: uploaded with a descriptive name (`nasa-radio-spectrogram.png`), alt text, figure, caption with credit.
 
 ## Videos (Template:Video Block)
 
@@ -296,7 +334,9 @@ In-text references: yes/no — style (author-date | numeric | footnote | link-on
   Citations: N found, N matched, N unmatched (list); reference list: N entries, N never cited (list)
 Index candidates: 5–15 terms
 Attributions (not citations): figure/video/table credits
-License choices: the license used in each caption and why (e.g. "CC BY-SA 4.0 (default): LibreTexts-owned source, no license stated"); the page license setting
+License choices: the license used in each caption and why (e.g. "CC BY-SA 4.0: LibreTexts-made image, no license stated"; "CC BY-SA 3.0: Commons file page File:EM_spectrum.svg"); the page license setting
+Image licenses to check: images with no license found (kept, with their existing credit), and where each is
+Broken images: images that don't load, left in place, with the URL tried and its error
 Untrained elements: each item found, where it is on the page, and what was done (kept as text / link / left out)
 Wording kept as written: possible typos and grammar issues left in place (quote each, with its location); frequency decisions (form A vs form B, counts, used); text referring to the source site; placeholder content left out
 Images to upload: any placeholders still standing in for source images
